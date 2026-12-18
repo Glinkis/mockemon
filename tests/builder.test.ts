@@ -26,12 +26,10 @@ it("can mock primitives", () => {
 });
 
 it("can mock objects", () => {
-  const buildMock = createMockBuilder(
-    (f): PetOwner => ({
-      name: f.name(),
-      pet: f.pet(),
-    }),
-  );
+  const buildMock = createMockBuilder((f): PetOwner => ({
+    name: f.name(),
+    pet: f.pet(),
+  }));
 
   const mock = buildMock();
 
@@ -190,12 +188,10 @@ it("can override primitives with 'undefined'", () => {
 });
 
 it("can override objects", () => {
-  const buildMock = createMockBuilder(
-    (f): PetOwner => ({
-      name: f.name(),
-      pet: f.pet(),
-    }),
-  );
+  const buildMock = createMockBuilder((f): PetOwner => ({
+    name: f.name(),
+    pet: f.pet(),
+  }));
 
   const mock1 = buildMock({
     name: "Rafael",
@@ -218,12 +214,10 @@ it("can override objects", () => {
 });
 
 it("can override objects with empty objects", () => {
-  const buildMock = createMockBuilder(
-    (f): PetOwner => ({
-      name: f.name(),
-      pet: f.pet(),
-    }),
-  );
+  const buildMock = createMockBuilder((f): PetOwner => ({
+    name: f.name(),
+    pet: f.pet(),
+  }));
 
   const mock1 = buildMock({});
   const mock2 = buildMock(() => ({}));
@@ -247,12 +241,10 @@ it("can override objects with union values", () => {
     brand: "X" | "Y" | "Z";
   };
 
-  const buildMock = createMockBuilder(
-    (): Message => ({
-      type: "A",
-      brand: "X",
-    }),
-  );
+  const buildMock = createMockBuilder((): Message => ({
+    type: "A",
+    brand: "X",
+  }));
 
   const mock1 = buildMock({
     type: "B",
@@ -275,12 +267,10 @@ it("can override objects with union values", () => {
 });
 
 it("can override objects with computed keys", () => {
-  const buildMock = createMockBuilder(
-    (f): PetOwner => ({
-      name: f.name(),
-      pet: f.pet(),
-    }),
-  );
+  const buildMock = createMockBuilder((f): PetOwner => ({
+    name: f.name(),
+    pet: f.pet(),
+  }));
 
   for (const key of ["name", "pet"] as const) {
     const mock1 = buildMock<Partial<PetOwner>>({
@@ -704,12 +694,10 @@ describe("validation", () => {
       lastName: string;
     };
 
-    const buildPerson = createMockBuilder(
-      (): Person => ({
-        firstName: "Alice",
-        lastName: "Smith",
-      }),
-    );
+    const buildPerson = createMockBuilder((): Person => ({
+      firstName: "Alice",
+      lastName: "Smith",
+    }));
 
     buildPerson({
       // @ts-expect-error - Extra 'age' property.

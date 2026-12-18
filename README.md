@@ -124,23 +124,19 @@ interface Person {
   age: number;
 }
 
-const buildPerson = createMockBuilder(
-  (f): Person => ({
-    name: f.person.firstName(),
-    age: f.number.int(),
-  }),
-);
+const buildPerson = createMockBuilder((f): Person => ({
+  name: f.person.firstName(),
+  age: f.number.int(),
+}));
 
 interface PetOwner extends Person {
   pet: string;
 }
 
-const buildPetOwner = createMockBuilder(
-  (f): PetOwner => ({
-    ...buildPerson(),
-    pet: f.animal.cat(),
-  }),
-);
+const buildPetOwner = createMockBuilder((f): PetOwner => ({
+  ...buildPerson(),
+  pet: f.animal.cat(),
+}));
 ```
 
 ```ts
