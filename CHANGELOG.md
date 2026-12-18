@@ -1,5 +1,9 @@
 # Changelog
 
+## v5.5.5
+
+- Updated dependencies.
+
 ## v5.5.4
 
 - Updated types.
